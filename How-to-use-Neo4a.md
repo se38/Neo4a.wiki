@@ -128,7 +128,7 @@ You can get the properties of a node as data object, JSON string of Name/Value p
 ```
 
 Result:
-![](http://se38.info/neo4a_wiki/neo4a-2.PNG)
+![](http://se38.info/neo4a_wiki/neo4a-5.PNG)
 
 # Get all nodes with a label
 
