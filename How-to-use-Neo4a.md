@@ -187,7 +187,7 @@ The list contains all movies
 
 # Queries
 
-To submit queries to the database we are using the Cypher language
+To submit queries to the database we are using the Neo4j [Cypher Query Language](http://neo4j.com/docs/stable/cypher-query-lang.html)
 
 ```	
     DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
