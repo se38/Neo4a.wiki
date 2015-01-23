@@ -192,7 +192,7 @@ To submit queries to the database we are using the Neo4j [Cypher Query Language]
 ```	
     DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
 
-    "*--- get all movies where To acted in ---*
+    "*--- get all movies where Tom acted in ---*
     DATA(query) = `MATCH (actor:Actor {name:'Tom Hanks'})-[r:acted_in]->(movie:Movie) RETURN movie.title`.
 
     TRY.
