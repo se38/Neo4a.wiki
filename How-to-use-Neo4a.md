@@ -2,7 +2,9 @@ Work in process!
 
 ## Tutorial
 
-The following examples are taken from the Neo4j tutorial and are "translated" into ABAP
+The following examples are taken from the Neo4j tutorial and are "translated" into ABAP.
+
+(side note: if you screwed up and want to start all over again, just stop Neo4j with './bin/neo4j stop' and delete the content of the 'data' folder with 'rm -rf data/*'. An empty database will be recreated automatically if you start the database again)
 
 # Create nodes
 
