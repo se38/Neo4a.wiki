@@ -184,3 +184,34 @@ The second movie is created and connected to Tom
 The list contains all movies
 
 ![](http://se38.info/neo4a_wiki/neo4a-4.PNG)
+
+# Queries
+
+To submit queries to the database we are using the Cypher language
+
+```	
+    DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    "*--- get all movies where To acted in ---*
+    DATA(query) = `MATCH (actor:Actor {name:'Tom Hanks'})-[r:acted_in]->(movie:Movie) RETURN movie.title`.
+
+    TRY.
+
+        neo4a->query(
+          EXPORTING
+            i_cypher  = query
+          IMPORTING
+            e_result  = DATA(result)
+        ).
+
+        cl_demo_output=>display_json( result ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```	
+
+Result: 
+
+![](http://se38.info/neo4a_wiki/neo4a-4.PNG)
