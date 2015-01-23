@@ -63,5 +63,5 @@ Result: two nodes
     ENDTRY.
 ```
 
-Result: the two nodes are conected
+Result: the two nodes are connected
 ![](http://se38.info/neo4a_wiki/neo4a-2.PNG)
