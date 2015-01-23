@@ -1,9 +1,8 @@
 Work in process!
 
+## Tutorial
 
-## Usage (as of version 1.0)
-
-The following excamples are taken from the Neo4j tutorial and are "translated" into ABAP
+The following examples are taken from the Neo4j tutorial and are "translated" into ABAP
 
 # Create nodes
 
@@ -63,5 +62,122 @@ Result: two nodes
     ENDTRY.
 ```
 
-Result: the two nodes are connected
+Result: the two nodes are conected
 ![](http://se38.info/neo4a_wiki/neo4a-2.PNG)
+
+# Set/Get properties
+
+```
+    DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    TRY.
+
+        DATA(node) = neo4a->get_node( 1 ).
+
+        node->set_property(
+          EXPORTING
+            i_name    = 'year_of_birth'
+            i_value   = '1944'
+        ).
+
+        DATA(name) = node->get_property( 'name' ).
+        DATA(yob)  = node->get_property( 'year_of_birth' ).
+
+        cl_demo_output=>display( |{ name } : { yob }| ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```
+
+# Get all properties
+
+You can get the properties of a node as data object, JSON string of Name/Value pairs
+
+```
+    DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    DATA: BEGIN OF actor,
+            name          TYPE string,
+            year_of_birth TYPE string,
+          END OF actor.
+
+    TRY.
+
+        neo4a->get_node( 1 )->get_properties(
+          IMPORTING
+            e_properties       = actor
+            e_properties_json  = DATA(properties_json)
+            e_properties_table = DATA(properties_table)
+        ).
+
+        cl_demo_output=>begin_section( 'DATA' ).
+        cl_demo_output=>write( actor ).
+        cl_demo_output=>begin_section( 'JSON' ).
+        cl_demo_output=>write( properties_json ).
+        cl_demo_output=>begin_section( 'Name/Value pairs' ).
+        cl_demo_output=>write( properties_table ).
+
+        cl_demo_output=>display( ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```
+
+Result:
+![](http://se38.info/neo4a_wiki/neo4a-2.PNG)
+
+# Get all nodes with a label
+
+```
+	DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    TYPES: BEGIN OF ty_movie,
+             title TYPE string,
+           END OF ty_movie.
+
+    DATA(movie) = VALUE ty_movie( title = 'Forrest Gump' ).
+
+    TRY.
+
+        "*--- create another movie ---*
+        DATA(node_movie) = neo4a->create_node(
+                 i_properties = movie
+                 i_label      = 'Movie'
+             ).
+
+        "*--- and connect to Tom ---*
+        neo4a->get_node( 1 )->create_relationship(
+          EXPORTING
+            i_type         = 'acted_in'
+            i_to_node      = node_movie
+        ).
+
+        "*--- get all movies ---*
+        neo4a->get_nodes_with_label(
+          EXPORTING
+            i_label      = 'Movie'
+          IMPORTING
+            e_nodes      = DATA(movies)
+        ).
+
+        LOOP AT movies ASSIGNING FIELD-SYMBOL(<movie>).
+          cl_demo_output=>write_text( <movie>->get_property( 'title' ) ).
+        ENDLOOP.
+
+        cl_demo_output=>display( ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```	
+
+The second movie is created and connected to Tom
+![](http://se38.info/neo4a_wiki/neo4a-3.PNG)
+
+The list contains all movies
+![](http://se38.info/neo4a_wiki/neo4a-3.PNG)
