@@ -214,4 +214,4 @@ To submit queries to the database we are using the Cypher language
 
 Result: 
 
-![](http://se38.info/neo4a_wiki/neo4a-4.PNG)
+![](http://se38.info/neo4a_wiki/neo4a-6.PNG)
