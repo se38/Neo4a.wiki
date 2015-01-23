@@ -178,7 +178,9 @@ Result:
 ```	
 
 The second movie is created and connected to Tom
+
 ![](http://se38.info/neo4a_wiki/neo4a-3.PNG)
 
 The list contains all movies
+
 ![](http://se38.info/neo4a_wiki/neo4a-4.PNG)
