@@ -309,3 +309,5 @@ and try again -> after the last stop the Matrix is alive...
 ![](http://se38.info/neo4a_wiki/neo4a-8.PNG)
 
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/320px-Red_and_blue_pill.jpg)
+
+_Image by W. Carter [Wikipedia](http://commons.wikimedia.org/wiki/File:Red_and_blue_pill.jpg)_
