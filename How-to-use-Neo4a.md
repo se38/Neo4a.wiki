@@ -290,7 +290,7 @@ Now let's have a look at the following example:
 
 After the first stop, you can see the placeholders in the Neo4j browser
 
-![](http://se38.info/neo4a_wiki/neo4a-6.PNG)
+![](http://se38.info/neo4a_wiki/neo4a-7.PNG)
 
 Close the output window. After the next stop look again -> the placeholders are gone.
 
@@ -306,6 +306,6 @@ Now replace the last two statements with
 
 and try again -> after the last stop the Matrix is alive...
 
-![](http://se38.info/neo4a_wiki/neo4a-6.PNG)
+![](http://se38.info/neo4a_wiki/neo4a-8.PNG)
 
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/320px-Red_and_blue_pill.jpg)
