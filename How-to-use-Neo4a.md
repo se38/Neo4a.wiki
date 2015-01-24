@@ -217,3 +217,95 @@ To submit queries to the database we are using the Neo4j [Cypher Query Language]
 Result: 
 
 ![](http://se38.info/neo4a_wiki/neo4a-6.PNG)
+
+# Transactions
+
+(time to remember the side note at the top of this tutorial)
+
+With transactions you can make a number of requests, each of which executes additional statements, and keeps the transaction open by resetting the transaction timeout. After the timeout an automatically rollback occurres. You can see the timeout in every response of a request to a new or open transaction.
+
+```	
+  "transaction" : {
+    "expires" : "Fri, 24 Jan 2015 22:53:51 +0000"
+  },
+```	
+
+Now let's have a look at the following example:
+
+```	
+    DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    DATA(statements) = VALUE string_table(
+      (
+       `CREATE (matrix1:Movie { title : 'The Matrix', year : '1999-03-31' })` &&
+       `CREATE (matrix2:Movie { title : 'The Matrix Reloaded', year : '2003-05-07' })` &&
+       `CREATE (matrix3:Movie { title : 'The Matrix Revolutions', year : '2003-10-27' })` &&
+       `CREATE (keanu:Actor { name:'Keanu Reeves' })`  &&
+       `CREATE (laurence:Actor { name:'Laurence Fishburne' })` &&
+       `CREATE (carrieanne:Actor { name:'Carrie-Anne Moss' })` &&
+       `CREATE (keanu)-[:ACTS_IN { role : 'Neo' }]->(matrix1)` &&
+       `CREATE (keanu)-[:ACTS_IN { role : 'Neo' }]->(matrix2)` &&
+       `CREATE (keanu)-[:ACTS_IN { role : 'Neo' }]->(matrix3)` &&
+       `CREATE (laurence)-[:ACTS_IN { role : 'Morpheus' }]->(matrix1)` &&
+       `CREATE (laurence)-[:ACTS_IN { role : 'Morpheus' }]->(matrix2)` &&
+       `CREATE (laurence)-[:ACTS_IN { role : 'Morpheus' }]->(matrix3)` &&
+       `CREATE (carrieanne)-[:ACTS_IN { role : 'Trinity' }]->(matrix1)` &&
+       `CREATE (carrieanne)-[:ACTS_IN { role : 'Trinity' }]->(matrix2)` &&
+       `CREATE (carrieanne)-[:ACTS_IN { role : 'Trinity' }]->(matrix3)`
+      )
+      (
+       `CREATE (whatever:Movie { title : 'Just another Movie', year : '2015-01-24' })`
+      )
+    ).
+
+    DATA(next_statements) = VALUE string_table(
+      (
+       `CREATE (whatever2:Movie { title : 'Yet another Movie', year : '2015-01-24' })`
+      )
+    ).
+
+    TRY.
+
+        "*--- create the transaction ---*
+        DATA(transaction) = neo4a->create_transaction( ).
+
+        "*--- send the DB statements ---*
+        transaction->send( i_statements = statements ).
+        transaction->send( i_statements = next_statements ).
+
+        "*--- placeholders without properties should be visible now ---*
+        cl_demo_output=>display( 'have a look in the Neo4j browser' ).
+
+        "*--- and rollback the work ---*
+        transaction->rollback( ).
+
+        "*--- look Mom, they are gone ---*
+        cl_demo_output=>display( 'and look again' ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```	
+
+After the first stop, you can see the placeholders in the Neo4j browser
+
+![](http://se38.info/neo4a_wiki/neo4a-6.PNG)
+
+Close the output window. After the next stop look again -> the placeholders are gone.
+
+Now replace the last two statements with
+
+```	
+        "*--- commit the work ---*
+        transaction->commit( ).
+
+        "*--- tahtah, the Matrix ---*
+        cl_demo_output=>display( 'the red pill please' ).
+```	
+
+and try again -> after the last stop the Matrix is alive...
+
+![](http://se38.info/neo4a_wiki/neo4a-6.PNG)
+
+![](http://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/320px-Red_and_blue_pill.jpg)
