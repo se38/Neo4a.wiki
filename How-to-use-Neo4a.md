@@ -310,4 +310,4 @@ and try again -> after the last stop the Matrix is alive...
 
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/320px-Red_and_blue_pill.jpg)
 
-_Image by W. Carter [Wikipedia](http://commons.wikimedia.org/wiki/File:Red_and_blue_pill.jpg)_
+_Image by W. Carter [(Wikimedia)](http://commons.wikimedia.org/wiki/File:Red_and_blue_pill.jpg)_
