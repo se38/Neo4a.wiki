@@ -322,7 +322,7 @@ _Image by W. Carter [(Wikimedia)](http://commons.wikimedia.org/wiki/File:Red_and
 
 # Simple queries
 
-If you only need to find direct connected nodes, you can use the QUERY_SIMPLE method.
+If you only need to find direct connected nodes, you can use the SIMPLE_QUERY method.
 
 Example 1: get all movies Laurence Fishburne acted in
 
@@ -331,7 +331,7 @@ Example 1: get all movies Laurence Fishburne acted in
 
     TRY.
 
-        neo4a->query_simple(
+        neo4a->simple_query(
           EXPORTING
             i_from_node_label         = 'Actor'
             i_from_node_properties    = VALUE wdr_simple_name_value_list(
@@ -368,7 +368,7 @@ Example 2: get all actors of the movie "The Matrix Reloaded"
 
     TRY.
 
-        neo4a->query_simple(
+        neo4a->simple_query(
           EXPORTING
             i_from_node_label         = 'Actor'
             i_relationship_label      = 'ACTS_IN'
