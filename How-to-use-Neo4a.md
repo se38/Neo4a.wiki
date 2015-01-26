@@ -1,6 +1,14 @@
-Work in process!
-
 ## Tutorial
+
+# Content
+[Create nodes](#create-nodes)
+[Create a relationship between the two nodes](#create-a-relationship-between-the-two-nodes)
+[Set/Get properties](#setget-properties)
+[Get all properties](#get-all-properties)
+[Get all nodes with a label](https://github.com/se38/Neo4a/wiki/How-to-use-Neo4a#get-all-nodes-with-a-label)
+[Queries](#queries)
+[Transactions](#transactions)
+[Simple queries](#simple-queries)
 
 The following examples are taken from the Neo4j tutorial and are "translated" into ABAP.
 
@@ -311,3 +319,81 @@ and try again -> after the last stop the Matrix is alive...
 ![](http://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Red_and_blue_pill.jpg/320px-Red_and_blue_pill.jpg)
 
 _Image by W. Carter [(Wikimedia)](http://commons.wikimedia.org/wiki/File:Red_and_blue_pill.jpg)_
+
+# Simple queries
+
+If you only need to find direct connected nodes, you can use the QUERY_SIMPLE method.
+
+Example 1: get all movies Laurence Fishburne acted in
+
+```
+    DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    TRY.
+
+        neo4a->query_simple(
+          EXPORTING
+            i_from_node_label         = 'Actor'
+            i_from_node_properties    = VALUE wdr_simple_name_value_list(
+                                          ( name = 'name'
+                                            value = 'Laurence Fishburne'
+                                          )
+                                        )
+            i_relationship_label      = 'ACTS_IN'
+            i_to_node_label           = 'Movie'
+          IMPORTING
+            e_relationships           = DATA(relationships)
+        ).
+
+        LOOP AT relationships ASSIGNING FIELD-SYMBOL(<relationship>).
+          cl_demo_output=>write( <relationship>->get_to_node( )->get_property( 'title' ) ).
+        ENDLOOP.
+
+        cl_demo_output=>display( ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```
+
+Result
+
+![](http://se38.info/neo4a_wiki/neo4a-9.PNG)
+
+Example 2: get all actors of the movie "The Matrix Reloaded"
+
+```
+    DATA(neo4a) = NEW zcl_neo4a( '192.168.38.52' ).
+
+    TRY.
+
+        neo4a->query_simple(
+          EXPORTING
+            i_from_node_label         = 'Actor'
+            i_relationship_label      = 'ACTS_IN'
+            i_to_node_label           = 'Movie'
+            i_to_node_properties      = VALUE wdr_simple_name_value_list(
+                                          ( name = 'title'
+                                            value = 'The Matrix Reloaded'
+                                          )
+                                        )
+          IMPORTING
+            e_relationships           = DATA(relationships)
+        ).
+
+        LOOP AT relationships ASSIGNING FIELD-SYMBOL(<relationship>).
+          cl_demo_output=>write( <relationship>->get_node( )->get_property( 'name' ) ).
+        ENDLOOP.
+
+        cl_demo_output=>display( ).
+
+      CATCH zcx_neo4a INTO DATA(n4a_ex).
+        WRITE:/ n4a_ex->get_text( ).
+        RETURN.
+    ENDTRY.
+```
+
+Result
+
+![](http://se38.info/neo4a_wiki/neo4a-10.PNG)
