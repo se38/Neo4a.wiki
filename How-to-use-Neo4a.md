@@ -1,14 +1,14 @@
 ## Tutorial
 
 # Content
-[Create nodes](#create-nodes)
-[Create a relationship between the two nodes](#create-a-relationship-between-the-two-nodes)
-[Set/Get properties](#setget-properties)
-[Get all properties](#get-all-properties)
-[Get all nodes with a label](https://github.com/se38/Neo4a/wiki/How-to-use-Neo4a#get-all-nodes-with-a-label)
-[Queries](#queries)
-[Transactions](#transactions)
-[Simple queries](#simple-queries)
+- [Create nodes](#create-nodes)
+- [Create a relationship between the two nodes](#create-a-relationship-between-the-two-nodes)
+- [Set/Get properties](#setget-properties)
+- [Get all properties](#get-all-properties)
+- [Get all nodes with a label](https://github.com/se38/Neo4a/wiki/How-to-use-Neo4a#get-all-nodes-with-a-label)
+- [Queries](#queries)
+- [Transactions](#transactions)
+- [Simple queries](#simple-queries)
 
 The following examples are taken from the Neo4j tutorial and are "translated" into ABAP.
 
